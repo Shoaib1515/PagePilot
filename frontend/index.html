@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <title>PDF Research Assistant</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">YOUR DOCUMENT WORKSPACE</p>
+        <h1>PDF Research Assistant</h1>
+        <p class="description">Keep your documents together, ask follow-up questions, and check the source pages behind each answer.</p>
+      </header>
+
+      <section class="card" aria-labelledby="upload-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ADD A DOCUMENT</p>
+            <h2 id="upload-title">Upload a PDF</h2>
+          </div>
+        </div>
+        <form id="upload-form">
+          <label for="pdf">Choose a PDF document</label>
+          <input id="pdf" name="pdf" type="file" accept=".pdf,application/pdf" required>
+          <p class="hint">PDF files up to 20 MB are supported.</p>
+          <button id="upload-button" type="submit">Upload document</button>
+        </form>
+        <p id="upload-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card library-card" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR LIBRARY</p>
+            <h2 id="library-title">Documents</h2>
+          </div>
+          <button id="refresh-documents" class="button-secondary" type="button">Refresh</button>
+        </div>
+        <p id="library-status" class="status" role="status" aria-live="polite"></p>
+        <div id="document-list" class="document-list"></div>
+      </section>
+
+      <section id="workspace" class="card workspace" aria-labelledby="workspace-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ASK THIS DOCUMENT</p>
+            <h2 id="workspace-title">Choose a document</h2>
+          </div>
+        </div>
+        <form id="question-form">
+          <label for="question">Your question</label>
+          <textarea
+            id="question"
+            name="question"
+            rows="3"
+            placeholder="For example: What is TCP?"
+            required
+          ></textarea>
+          <button id="ask-button" type="submit">Ask question</button>
+        </form>
+        <p id="question-status" class="status" role="status" aria-live="polite"></p>
+
+        <section id="answer-card" class="answer-card" aria-labelledby="answer-title" hidden>
+          <p class="eyebrow">ANSWER</p>
+          <h3 id="answer-title">Response</h3>
+          <p id="answer" class="answer"></p>
+          <div class="sources">
+            <h3>Sources</h3>
+            <ol id="source-list" class="source-list"></ol>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
